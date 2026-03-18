@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="km">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>POV Subtitle Tool</title>
+  <style>
+    :root {
+      --bg: #f2f6fc;
+      --panel: #ffffff;
+      --ink: #1e2a3a;
+      --muted: #6b778a;
+      --line: #dbe6f7;
+      --brand: #1e73ff;
+      --brand-dark: #175fce;
+      --soft: #f1f6ff;
+      --danger: #b42318;
+      --shadow: 0 16px 34px rgba(30, 42, 58, 0.08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Khmer OS Battambang", "Noto Sans Khmer UI", "Noto Sans Khmer", "Leelawadee UI", "Segoe UI", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top center, rgba(30,115,255,0.08), transparent 26%),
+        linear-gradient(180deg, #f7faff 0%, var(--bg) 100%);
+    }
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 24px 18px 48px;
+    }
+    .hero {
+      padding: 4px 0 18px;
+      text-align: center;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(34px, 5vw, 56px);
+      line-height: 1.05;
+      font-weight: 800;
+      color: var(--brand);
+    }
+    .hero p {
+      margin: 0;
+      max-width: 760px;
+      margin-inline: auto;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.6;
+    }
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin: 0 0 16px;
+    }
+    .panel {
+      background: var(--panel);
+      border: 1px solid #e6edf6;
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+    .metric {
+      padding: 16px;
+      border: 1px solid #eef3fb;
+      border-radius: 14px;
+      background: #fff;
+    }
+    .metric-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .metric-bar {
+      height: 10px;
+      border-radius: 999px;
+      background: #eef3fb;
+      overflow: hidden;
+    }
+    .metric-bar > span {
+      display: block;
+      height: 100%;
+      border-radius: 999px;
+      background: var(--brand);
+    }
+    .dropzone {
+      border: 2px dashed #b9c9ea;
+      border-radius: 20px;
+      background: #f8fbff;
+      padding: 26px 20px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+    .dropzone h2 {
+      margin: 8px 0 12px;
+      font-size: clamp(26px, 4vw, 42px);
+      color: #203a66;
+      line-height: 1.18;
+    }
+    .dropzone .kicker {
+      color: var(--brand);
+      font-weight: 800;
+      font-size: 14px;
+      margin-bottom: 6px;
+    }
+    .dropzone p {
+      margin: 0 auto 10px;
+      color: var(--muted);
+      max-width: 700px;
+      line-height: 1.6;
+    }
+    .drop-meta {
+      color: #5b6a80;
+      margin-bottom: 16px;
+    }
+    .file-state {
+      margin-top: 12px;
+      font-size: 14px;
+      color: #5b6a80;
+    }
+    .button-row {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 700;
+      color: #5f6c80;
+    }
+    textarea, select, input[type="file"] {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #fff;
+      padding: 14px 16px;
+      color: var(--ink);
+      font: inherit;
+    }
+    textarea {
+      min-height: 320px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+    .controls {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 8px 0 0;
+    }
+    .stack { display: grid; gap: 14px; }
+    button {
+      border: 0;
+      border-radius: 12px;
+      padding: 12px 22px;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      min-width: 170px;
+    }
+    button[disabled] {
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
+    .primary { background: var(--brand); color: white; }
+    .primary:hover { background: var(--brand-dark); }
+    .secondary { background: #fff; color: #203a66; border: 1px solid var(--line); }
+    .accent { background: #ffffff; color: #203a66; border: 1px solid var(--line); }
+    .note, .error {
+      margin-bottom: 16px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      font-size: 14px;
+    }
+    .note {
+      background: var(--soft);
+      color: var(--brand);
+      border: 1px solid #cde0d1;
+    }
+    .error {
+      background: #fef3f2;
+      color: var(--danger);
+      border: 1px solid #fecdca;
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 16px;
+    }
+    .subpanel {
+      border: 1px solid #eef3fb;
+      border-radius: 14px;
+      padding: 14px;
+      background: #fff;
+    }
+    .subpanel h3 {
+      margin: 0 0 12px;
+      font-size: 16px;
+      color: #203a66;
+    }
+    .helper {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    @media (max-width: 900px) {
+      .metrics, .two-col { grid-template-columns: 1fr; }
+      textarea { min-height: 260px; }
+      button { min-width: 140px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <h1>បកប្រែភាសា</h1>
+      <p>បញ្ចូលឯកសារ ឬ paste អត្ថបទ SRT ដើម្បីផ្ទុក បកប្រែ និងទាញយក SRT ជា web app។</p>
+    </section>
+
+    {% if error %}
+      <div class="error">{{ error }}</div>
+    {% endif %}
+    {% if info %}
+      <div class="note">{{ info }}</div>
+    {% endif %}
+
+    <section class="panel">
+      <div class="helper" style="font-weight:700; margin-bottom:12px;">ស្ថានភាពបច្ចុប្បន្ន</div>
+      <div class="metrics">
+        <div class="metric">
+          <div class="metric-head">
+            <span>ចំនួនជួរចំណងជើងរង</span>
+            <strong>{{ row_count }}</strong>
+          </div>
+          <div class="metric-bar"><span style="width: {{ 100 if row_count else 0 }}%"></span></div>
+        </div>
+        <div class="metric">
+          <div class="metric-head">
+            <span>ឯកសារភ្ជាប់</span>
+            <strong>{% if uploaded_name != "មិនទាន់ជ្រើស" %}1 / 1{% else %}0 / 1{% endif %}</strong>
+          </div>
+          <div class="metric-bar"><span style="width: {% if uploaded_name != 'មិនទាន់ជ្រើស' %}100{% else %}0{% endif %}%"></span></div>
+        </div>
+      </div>
+
+      <form method="post" enctype="multipart/form-data" class="stack">
+        <div class="dropzone">
+          <div class="kicker">បញ្ចូលឯកសារ</div>
+          <h2>ទម្លាក់ឯកសារ SRT នៅទីនេះ</h2>
+          <p>សម្រាប់ web version នេះ អ្នកអាច upload ឯកសារ SRT ឬ paste អត្ថបទដោយផ្ទាល់ ហើយបកប្រែចេញជា SRT ថ្មីបានភ្លាមៗ។</p>
+          <div class="drop-meta">SRT: {{ uploaded_name }} | MP3: មិនទាន់គាំទ្រនៅ web version</div>
+          <div class="button-row">
+            <label class="accent" style="display:inline-flex; align-items:center; justify-content:center; min-width:170px; padding:12px 22px; cursor:pointer;">
+              ជ្រើស SRT
+              <input id="srt_file" name="srt_file" type="file" accept=".srt,text/plain" style="display:none">
+            </label>
+            <button class="secondary" type="submit" name="action" value="preview">ផ្ទុក / ចាប់ផ្តើម</button>
+            <button class="primary" type="submit" name="action" value="translate">បកប្រែ</button>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <section class="subpanel">
+            <h3>បញ្ចូលអត្ថបទ SRT</h3>
+            <textarea id="srt_text" name="srt_text" placeholder="1&#10;00:00:01,000 --> 00:00:04,000&#10;Hello world">{{ source_text }}</textarea>
+            <div class="helper">អ្នកអាច paste SRT ដោយផ្ទាល់ រួចចុច ផ្ទុក / ចាប់ផ្តើម ឬ បកប្រែ។</div>
+          </section>
+
+          <section class="subpanel">
+            <h3>លទ្ធផល / ទាញយកឯកសារចេញ</h3>
+            <div class="stack">
+              <div>
+                <label for="target_lang">ភាសាគោលដៅ</label>
+                <select id="target_lang" name="target_lang">
+                  {% for code, label in language_options %}
+                    <option value="{{ code }}" {% if code == selected_target %}selected{% endif %}>{{ label }}</option>
+                  {% endfor %}
+                </select>
+              </div>
+              <textarea id="result_text" readonly>{{ result_text }}</textarea>
+            </div>
+          </section>
+        </div>
+      </form>
+
+      <form method="post" action="/download" style="margin-top:16px;">
+        <textarea name="result_text" style="display:none">{{ result_text }}</textarea>
+        <div class="controls">
+          <button class="primary" type="submit" {% if not result_text %}disabled{% endif %}>ទាញយក SRT</button>
+        </div>
+      </form>
+    </section>
+  </div>
+</body>
+</html>
